@@ -1,6 +1,6 @@
 Welcome to the CuraEngine wiki!
 
-This wiki is oriented to legacy Cura Engine developer. 
+This wiki is oriented to Cura Engine developer who wants to make legacy Cura great again. 
 
 If you are FDM printer beginner who wants to get involve with slicing engine development. I'd recommend you to watch [SIGGRAPH course]().
 
