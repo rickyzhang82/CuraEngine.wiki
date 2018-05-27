@@ -1,0 +1,1 @@
+![class UML](https://raw.githubusercontent.com/rickyzhang82/CuraEngine/master/doc/diagram/uml.png)
