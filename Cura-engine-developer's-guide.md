@@ -2,8 +2,8 @@
 
 I'm a lazy programmer. I hate typing unless it is necessary.
 
-So I automate the build for your with fewest typing as possible. My Windows machine is for Video game. So I can only provide your how to build my repo in Linux and Mac.
-
+So I automate the build for you with fewest typing as possible. My Windows machine is for Video gaming. So I can only provide your how to build my repo in Linux and Mac.
+ 
 # Linux
 
 You need to get cmake, gcc, git and all the build tools ready. I can't provide you a complete list. Just google the package name if you have trouble.
@@ -48,3 +48,11 @@ sh mac-refresh.sh
 ```
 
 This will trigger make and replace Cura engine binary in Mac OS X. Assuming you use my LegacyCura to build PKG, it will replace the right path to the Cura engine binary.
+
+# UI and engine in the form of releasing package
+1. Clone my git repo: https://github.com/rickyzhang82/LegacyCura
+1. run the following command
+If you are Fedora, `./package.sh fedora`. It will generate RPM if you follow the instructin in README to setup all pre-requsite. I tested the script works under Fedora 28.
+If you are Mac, `./packaage.sh darwin`. It will generate PKG if you get all Python package installed properly. I tested the script works under Mac OS X 10.13.
+
+Note that Cura engine from script is built from master branch of my git repo here.
