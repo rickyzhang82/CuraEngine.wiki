@@ -11,6 +11,23 @@ Table of Contents
          * [SliceVolumeStorage](#slicevolumestorage)
          * [SliceLayer](#slicelayer)
          * [SliceLayerPart](#slicelayerpart)
+         * [PolygonRef](#polygonref)
+         * [Polygon](#polygon)
+         * [Polygons](#polygons)
+      * [G Code Class](#g-code-class)
+         * [GCodePlanner ***](#gcodeplanner-)
+         * [GCodeExport](#gcodeexport)
+         * [GCodePath](#gcodepath)
+         * [GCodePathConfig](#gcodepathconfig)
+   * [Entry point of Cura Engine](#entry-point-of-cura-engine)
+   * [fffProcessor::processFile](#fffprocessorprocessfile)
+   * [Overview of fffProcessor::processFile](#overview-of-fffprocessorprocessfile)
+      * [Part I. Create SliceDataStorage key data structure](#part-i-create-slicedatastorage-key-data-structure)
+      * [Part II. fffProcessor::preSetup](#part-ii-fffprocessorpresetup)
+      * [Part III. fffProcessor::prepareModel](#part-iii-fffprocessorpreparemodel)
+         * [Overview](#overview)
+         * [Step 1.  Load STL file and optimize model (? not sure)](#step-1--load-stl-file-and-optimize-model--not-sure)
+         * [Step 2. Slice object model.](#step-2-slice-object-model)
          * [Step 3. Generate support map (? not sure)](#step-3-generate-support-map--not-sure)
          * [Step 4. Generate layers part](#step-4-generate-layers-part)
       * [Part IV. fffProcessor::processSliceData](#part-iv-fffprocessorprocessslicedata)
@@ -35,6 +52,7 @@ Table of Contents
             * [generateLineInfill (Infill.cpp)](#generatelineinfill-infillcpp)
          * [[TODO] GCodePlanner::moveInsideCombBoundary](#todo-gcodeplannermoveinsidecombboundary)
          * [[TODO] GCodePlanner::writeGCode](#todo-gcodeplannerwritegcode)
+
 
 # Key Data Structure and Class of Cura Engine
 
