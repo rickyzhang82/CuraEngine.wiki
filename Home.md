@@ -6,7 +6,7 @@ If you are FDM printer beginner who wants to get involve with slicing engine dev
 
 If you want to build this repository in your machine, here is [the developer guide]()
 
-I also share [my notes]() when I read 15.04 Cura source code and [its class UML]().
+I also share [my notes]() when I read 15.04 Cura source code and [its class UML](https://github.com/rickyzhang82/CuraEngine/wiki/Cura-engine-class-UML).
 
 Happy Hacking!
 
