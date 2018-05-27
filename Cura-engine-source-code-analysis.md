@@ -66,7 +66,7 @@ Note: the whole pipeline passed this data structure!
 
 ### SliceLayerPart
 
-````C++`
+```C++
 0019 **class**[ SliceLayerPart](http://192.168.2.213/lxr/ident/curaengine?_i=SliceLayerPart)
 0020 {
 0021 **public**:
