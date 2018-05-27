@@ -1,3 +1,5 @@
+NOTE: This is work-in-progress code analysis notes I made. I automatically generate markdown from Google Doc. Once I finished my part. I will manually improve the format once for all. 
+
 Table of Contents
 =================
 
