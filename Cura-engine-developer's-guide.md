@@ -26,7 +26,7 @@ sh clean-build.sh
 
 If you need optimized version **without** G3LOG, use
 ```
-sh clean-build.sh 
+sh clean-build.sh production
 ```
 
 The script clean-build.sh will wipe out build folder. If you are doing incremental change and build incrementally, use
