@@ -1,4 +1,4 @@
-NOTE: This is work-in-progress code analysis notes I made. I automatically generate markdown from Google Doc. Once I finished my part. I will manually improve the format once for all. 
+NOTE: This is work-in-progress code analysis notes I wrote. It is automatically generated into markdown from Google Doc. The URL link is to [lxr](http://lxr.sourceforge.net/en/index.php) source code server at home. So you can not access the link. But once I finished my part, I will manually improve the format once for all. 
 
 Table of Contents
 =================
