@@ -56,7 +56,9 @@ Table of Contents
          * [[TODO] GCodePlanner::moveInsideCombBoundary](#todo-gcodeplannermoveinsidecombboundary)
          
 # Key Data Structure and Class of Cura Engine
-See src/sliceDataStorage.h
+For key data structure, please refer to src/sliceDataStorage.h. Below is UML class diagram:
+
+![uml](https://raw.githubusercontent.com/rickyzhang82/CuraEngine/master/doc/diagram/uml.png)
 
 ## Main Gluing Class
 
