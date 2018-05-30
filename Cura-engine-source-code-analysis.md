@@ -260,9 +260,9 @@ src/layerPart.cpp#0052
 ⇒
 
 src/layerPart.cpp#0021
-
+```C++
 0021 void createLayerWithParts(SliceLayer& storageLayer, SlicerLayer layer, int unionAllType)
-
+```
 Summary:
 1. Loop through each layer
 1. Create parts (island) in each layer by clipping closed polygons
