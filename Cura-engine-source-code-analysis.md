@@ -332,7 +332,7 @@ Ignore simple setting
 
 src/fffProcessor.h#0590
 
-First, sort parts order with PathOrderOptimizer. The starting point doesn’t make any sense. Boy, we are going to improve this here!!!
+First, sort parts order with PathOrderOptimizer. The starting point doesn’t make any sense. **TODO** Boy, we are going to improve this here!!!
 
 Loop through each part by the optimized order of PathOptimizer:
 1. Determine comb and always retract setting
@@ -340,7 +340,7 @@ Loop through each part by the optimized order of PathOptimizer:
 1. Depending on the printing order of perimeter and infill, run the following by order accordingly:
     1. addInfillToGCode (src/fffProcessor.h#0651)
     1. addInsetToGCode (src/fffProcessor.h#0690)
-1. Logic related to path generation of skin. Use input data part->skinOutline and function generateLineInfill to generate skin.
+1. Logic related to path generation of skin (a.k.a top/bottom layers). Use input data part->skinOutline and function generateLineInfill to generate skin.
 1. If enable combing == no skin, set always retraction true and set gcodeLayer->comb as nullptr
 1. Sort skinPolygons polygons by gcodeLayer.addPolygonsByOptimzers
 1. Line 0645: combing prevent retract on the perimeter.  Some logic to force path change. GCodePlanner gcodeLayer.moveInsideCombBoundary.(src/gcodeExport.cpp#0512) **TODO: read GCodePlanner::moveInsideCombBoundary!!!**
