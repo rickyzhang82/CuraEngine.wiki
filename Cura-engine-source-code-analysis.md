@@ -301,14 +301,14 @@ Loop through each layer:
 1. Set extrusionWidth, special treatment for layer 0
 1. Setup config per each type -- GCodePathConfig object defined in class fffProcessor
 
-```C++
+    ```C++
 0025     GCodePathConfig skirtConfig;
 0026     GCodePathConfig inset0Config;
 0027     GCodePathConfig insetXConfig;
 0028     GCodePathConfig infillConfig;
 0029     GCodePathConfig skinConfig;
 0030     GCodePathConfig supportConfig;
-```
+    ```
 
 1. setExtrusion based on layer index
 1. Create an object gcodeLayer of class GCodePlanner. One GCodePlanner object per each layer.
