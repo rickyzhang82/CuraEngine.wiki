@@ -548,7 +548,7 @@ void generateLineInfill(const Polygons& in_outline, Polygons& result, int extrus
 ### fffProcessor::addInsetToGcode (called by addVolumeToGCode)
 
 Summary:
-Inset a.k.a shell, inner/outer wall. It is determined in fffProcessor::processSliceData generate insect section. Here we only need to call GCodePlanner::addPolygonsByOptimizer to add path into GCodePlanner.
+Inset a.k.a inner and outer wall. It is created in fffProcessor::processSliceData generate insect section. Here we only need to call GCodePlanner::addPolygonsByOptimizer to add path into GCodePlanner.
 
 See my commented code below:
 
