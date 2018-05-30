@@ -301,7 +301,7 @@ Loop through each layer:
 1. Set extrusionWidth, special treatment for layer 0
 1. Setup config per each type -- GCodePathConfig object defined in class fffProcessor
 
-    ```C++
+   - ```C++
 0025     GCodePathConfig skirtConfig;
 0026     GCodePathConfig inset0Config;
 0027     GCodePathConfig insetXConfig;
