@@ -66,8 +66,8 @@ For key data structure, please refer to src/sliceDataStorage.h. Below is UML cla
 ## Main Gluing Class
 
 ### fffProcessor
- Send feedback to GUI by socket
- Main program to provide config, slice and g code generation
+ - Send feedback to GUI by socket
+ - Main program to gluing the whole slicing pipeline from loading STL model, slicing, path planning to G code generation.
 
 ## Slicer Data Class
 
