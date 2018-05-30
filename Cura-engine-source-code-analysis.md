@@ -2,7 +2,6 @@
 Table of Contents
 =================
 
-   * [Table of Contents](#table-of-contents)
    * [Key Data Structure and Class of Cura Engine](#key-data-structure-and-class-of-cura-engine)
       * [Main Gluing Class](#main-gluing-class)
          * [fffProcessor](#fffprocessor)
