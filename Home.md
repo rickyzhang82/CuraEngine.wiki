@@ -8,6 +8,8 @@ If you want to build this repository in your machine, here is [the developer's g
 
 I also share [my notes of Cura 15.04 code analysis](https://github.com/rickyzhang82/CuraEngine/wiki/Cura-engine-source-code-analysis) and [its class UML](https://github.com/rickyzhang82/CuraEngine/wiki/Cura-engine-class-UML), when I read its source code.
 
+Also, you have trouble in communication due to jargon, please refer to the [glossary](https://github.com/Ultimaker/CuraEngine/wiki/Glossary).
+
 Happy Hacking!
 
 Ricky
