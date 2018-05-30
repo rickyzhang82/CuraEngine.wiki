@@ -312,7 +312,7 @@ Loop through each layer:
 1. Create an object gcodeLayer of class GCodePlanner. One GCodePlanner object per each layer.
 1. Set position of z axis
 1. Reset x, y position to INT32_MIN (-2147483648)
-1. If print support first, call addSupportToGCode. Then call 9th. Otherwise, skip 8th. (src/fffProcessor.h#0711)
+1. If print support first, call addSupportToGCode first and then call addVolumeToGCode. Otherwise, reverse the calling order. (src/fffProcessor.h#0711)
 1. Loop through each volume, call addVolumeToGCode to generate path. (src/fffProcessor.h#0526)
 1. If print support after print the volume, call addSupportToGCode now.
 1. Call GCodePlanner::forceMinimalLayerTime. (src/gcodeExport.cpp#0556) Calculate total time spent on this layer = extrude time + travel time. If time less than desired limit, slow down the print speed.
