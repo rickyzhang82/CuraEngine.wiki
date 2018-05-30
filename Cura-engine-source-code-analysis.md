@@ -1,6 +1,8 @@
+
 Table of Contents
 =================
 
+   * [Table of Contents](#table-of-contents)
    * [Key Data Structure and Class of Cura Engine](#key-data-structure-and-class-of-cura-engine)
       * [Main Gluing Class](#main-gluing-class)
          * [fffProcessor](#fffprocessor)
@@ -53,8 +55,10 @@ Table of Contents
             * [Infill.cpp =&gt; generateLineInfill](#infillcpp--generatelineinfill)
          * [fffProcessor::addInsetToGcode (called by addVolumeToGCode)](#fffprocessoraddinsettogcode-called-by-addvolumetogcode)
          * [GCodePlanner::writeGCode](#gcodeplannerwritegcode)
+            * [Summary:](#summary)
+            * [Algorithm:](#algorithm)
          * [[TODO] GCodePlanner::moveInsideCombBoundary](#todo-gcodeplannermoveinsidecombboundary)
-         
+
 # Key Data Structure and Class of Cura Engine
 For key data structure, please refer to src/sliceDataStorage.h. Below is UML class diagram:
 
@@ -578,22 +582,120 @@ src/fffProcessor.h#0690
 ```
 
 ### GCodePlanner::writeGCode
-Summary:
- - GCodePlanner::writeGCode is to output real GCode command.
- - It is called in a couple places in fffProcessor::writeGCode method. It is invoked if and only if all GCodePlanner::paths get sorted out.
+
+#### Summary:
+- GCodePlanner::writeGCode is to output real GCode command by the GCodePlanner::paths.
+- GCodePlanner::writeGCode is called in a couple places in fffProcessor::writeGCode method. But it should invoked if and only if all GCodePlanner::paths all get sorted out.
+
 
 See code:
 
 src/gcodeExport.cpp#0608
-
 ```C++
 0608 void GCodePlanner::writeGCode(bool liftHeadIfNeeded, int layerThickness)
 ```
 
-Algorithm:
+#### Algorithm:
+
+Assuming GCodePlanner::paths is ready.
 
 Loop through each path in the vectors GCodePlanner::paths
-1. **TODO FINISHE ME!**
+
+1. If extruder is different from path->extruder, switch it.
+1. If path->retract is true, enable retraction
+1. Update local pointer lastConfig, if path->config changes GCodePlanner::travelConfig
+1. Nitty gritty determine extrusion speed (src/gcodeExport.cpp#0631)
+
+Now continue to look at the code with the comment:
+
+```C++
+// special handling to the case where path only contain **ONE** point
+0636         if (path->points.size() == 1 && path->config != &travelConfig && shorterThen(gcode.getPositionXY() - path->points[0], path->config->lineWidth * 2))
+0637         {
+0638             //Check for lots of small moves and combine them into one large line
+0639             Point p0 = path->points[0];
+0640             unsigned int i = n + 1;
+0641             while(i < paths.size() && paths[i].points.size() == 1 && shorterThen(p0 - paths[i].points[0], path->config->lineWidth * 2))
+0642             {
+0643                 p0 = paths[i].points[0];
+0644                 i ++;
+0645             }
+0646             if (paths[i-1].config == &travelConfig)
+0647                 i --;
+0648             if (i > n + 2)
+0649             {
+0650                 p0 = gcode.getPositionXY();
+0651                 for(unsigned int x=n; x<i-1; x+=2)
+0652                 {
+0653                     int64_t oldLen = vSize(p0 - paths[x].points[0]);
+0654                     Point newPoint = (paths[x].points[0] + paths[x+1].points[0]) / 2;
+0655                     int64_t newLen = vSize(gcode.getPositionXY() - newPoint);
+0656                     if (newLen > 0)
+0657                         gcode.writeMove(newPoint, speed, path->config->lineWidth * oldLen / newLen);
+0658                     
+0659                     p0 = paths[x+1].points[0];
+0660                 }
+0661                 gcode.writeMove(paths[i-1].points[0], speed, path->config->lineWidth);
+0662                 n = i - 1;
+0663                 continue;
+0664             }
+0665         }
+0666         
+// special case handling for spiralized path
+0667         bool spiralize = path->config->spiralize;
+0668         if (spiralize)
+0669         {
+0670             //Check if we are the last spiralize path in the list, if not, do not spiralize.
+0671             for(unsigned int m=n+1; m<paths.size(); m++)
+0672             {
+0673                 if (paths[m].config->spiralize)
+0674                     spiralize = false;
+0675             }
+0676         }
+0677         if (spiralize)
+0678         {
+0679             //If we need to spiralize then raise the head slowly by 1 layer as this path progresses.
+0680             float totalLength = 0.0;
+0681             int z = gcode.getPositionZ();
+0682             Point p0 = gcode.getPositionXY();
+0683             for(unsigned int i=0; i<path->points.size(); i++)
+0684             {
+0685                 Point p1 = path->points[i];
+0686                 totalLength += vSizeMM(p0 - p1);
+0687                 p0 = p1;
+0688             }
+0689             
+0690             float length = 0.0;
+0691             p0 = gcode.getPositionXY();
+0692             for(unsigned int i=0; i<path->points.size(); i++)
+0693             {
+0694                 Point p1 = path->points[i];
+0695                 length += vSizeMM(p0 - p1);
+0696                 p0 = p1;
+0697                 gcode.setZ(z + layerThickness * length / totalLength);
+0698                 gcode.writeMove(path->points[i], speed, path->config->lineWidth);
+0699             }
+0700         }else{
+// this is the common case, just print the path of the vector GCodePlanner::paths with speed and line width from config.
+0701             for(unsigned int i=0; i<path->points.size(); i++)
+0702             {
+0703                 gcode.writeMove(path->points[i], speed, path->config->lineWidth);
+0704             }
+0705         }
+0706     }
+0707     
+0708     gcode.updateTotalPrintTime();
+0709     if (liftHeadIfNeeded && extraTime > 0.0)
+0710     {
+0711         gcode.writeComment("Small layer, adding delay of %f", extraTime);
+0712         gcode.writeRetraction(true);
+0713         gcode.setZ(gcode.getPositionZ() + MM2INT(3.0));
+0714         gcode.writeMove(gcode.getPositionXY(), travelConfig.speed, 0);
+0715         gcode.writeMove(gcode.getPositionXY() - Point(-MM2INT(20.0), 0), travelConfig.speed, 0);
+0716         gcode.writeDelay(extraTime);
+0717     }
+0718 }
+```
 
 ### [TODO] GCodePlanner::moveInsideCombBoundary
 src/gcodeExport.cpp#0512
