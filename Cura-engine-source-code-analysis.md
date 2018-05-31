@@ -42,8 +42,8 @@ Table of Contents
          * [Key data structure](#key-data-structure)
          * [Algorithm of fffProcesor::writeGCode](#algorithm-of-fffprocesorwritegcode)
          * [fffPorcesor::addSupportToGCode](#fffporcesoraddsupporttogcode)
-         * [fffProcessor::addVolumeToGCode](#fffprocessoraddvolumetogcode)
-         * [fffProcessor::addInfillToGcode (called by addVolumeToGCode)](#fffprocessoraddinfilltogcode-called-by-addvolumetogcode)
+         * [fffProcessor::addVolumeLayerToGCode](#fffprocessoraddvolumelayertogcode)
+         * [fffProcessor::addInfillToGcode (called by addVolumeLayerToGCode)](#fffprocessoraddinfilltogcode-called-by-addvolumelayertogcode)
             * [GCodePlanner::addPolygonsByOptimizer](#gcodeplanneraddpolygonsbyoptimizer)
             * [GCodePlanner::addPolygon](#gcodeplanneraddpolygon)
             * [GCodePlanner::addTravel](#gcodeplanneraddtravel)
@@ -53,7 +53,7 @@ Table of Contents
             * [Infill.cpp =&gt; generateAutomaticInfill](#infillcpp--generateautomaticinfill)
             * [Infill.cpp =&gt; generateGridInfill](#infillcpp--generategridinfill)
             * [Infill.cpp =&gt; generateLineInfill](#infillcpp--generatelineinfill)
-         * [fffProcessor::addInsetToGcode (called by addVolumeToGCode)](#fffprocessoraddinsettogcode-called-by-addvolumetogcode)
+         * [fffProcessor::addInsetToGcode (called by addVolumeLayerToGCode)](#fffprocessoraddinsettogcode-called-by-addvolumelayertogcode)
          * [GCodePlanner::writeGCode](#gcodeplannerwritegcode)
             * [Summary:](#summary)
             * [Algorithm:](#algorithm)
@@ -324,8 +324,8 @@ Loop through each layer:
 1. Create an object gcodeLayer of class GCodePlanner. One GCodePlanner object per each layer.
 1. Set position of z axis
 1. Reset x, y position to INT32_MIN (-2147483648)
-1. If print support first, call addSupportToGCode first and then call addVolumeToGCode. Otherwise, reverse the calling order. (src/fffProcessor.h#0711)
-1. Loop through each volume, call addVolumeToGCode to generate path. (src/fffProcessor.h#0526)
+1. If print support first, call addSupportToGCode first and then call addVolumeLayerToGCode. Otherwise, reverse the calling order. (src/fffProcessor.h#0711)
+1. Loop through each volume, call addVolumeLayerToGCode to generate path. (src/fffProcessor.h#0526)
 1. If print support after print the volume, call addSupportToGCode now.
 1. Call GCodePlanner::forceMinimalLayerTime. (src/gcodeExport.cpp#0556) Calculate total time spent on this layer = extrude time + travel time. If time less than desired limit, slow down the print speed.
 1. Determine fan speed
@@ -339,7 +339,7 @@ End of writeGocde.
 src/fffProcessor.h#0711
 **TOOD: read this later.**
 
-### fffProcessor::addVolumeToGCode
+### fffProcessor::addVolumeLayerToGCode
 Ignore simple setting
 
 src/fffProcessor.h#0590
@@ -361,9 +361,9 @@ End of looping part
 
 Reset gcodeLayer.setCombBoundary(nullptr)
 
-End of addVolumeToGcode
+End of addVolumeLayerToGCode
 
-### fffProcessor::addInfillToGcode (called by addVolumeToGCode)
+### fffProcessor::addInfillToGcode (called by addVolumeLayerToGCode)
 
 Summary:
 
@@ -557,7 +557,7 @@ void generateLineInfill(const Polygons& in_outline, Polygons& result, int extrus
 ```
 
 
-### fffProcessor::addInsetToGcode (called by addVolumeToGCode)
+### fffProcessor::addInsetToGcode (called by addVolumeLayerToGCode)
 
 Summary:
 Inset a.k.a inner and outer wall. It is created in fffProcessor::processSliceData generate insect section. Here we only need to call GCodePlanner::addPolygonsByOptimizer to add path into GCodePlanner.
