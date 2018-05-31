@@ -712,5 +712,8 @@ Now continue to look at the code with the comment:
 0718 }
 ```
 
+End of loop through GCodePlanner::paths
+
+
 ### [TODO] GCodePlanner::moveInsideCombBoundary
 src/gcodeExport.cpp#0512
