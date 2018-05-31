@@ -84,6 +84,13 @@ Note: the whole pipeline passed this data structure!
   -> has a vector of SliceLayerPart (per each part in the layer)
 
 ### SliceLayerPart
+- boundaryBox: AABB => TODO
+- outline: Polygons => a vector closed polygon array of the part. The first polygon is outermost one, while the rest is inner one.
+- combBoundery: TODO
+- insets: vector<Polygons>
+- skinOutline: TODO
+- sparseOuline: TODO
+
 ```C++
 0019 class SliceLayerPart
 0020 {
