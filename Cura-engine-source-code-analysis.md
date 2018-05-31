@@ -322,7 +322,7 @@ Loop through each layer:
 1. Call GCodePlanner::forceMinimalLayerTime. (src/gcodeExport.cpp#0556) Calculate total time spent on this layer = extrude time + travel time. If time less than desired limit, slow down the print speed.
 1. Determine fan speed
 1. Call GCodeExport gcode.writeFanCommand to output M code to control fan speed
-1. Call GCodePlanner gcodeLayer.writeGCode to output G code. The paths already generated in GCodePlanner.paths : vector<GCodePath>. Loop through each path to generate actual GCode. **TODO: check GCodePlanner::writeGCode!!! (src/gcodeExport.cpp#0608)**
+1. Call GCodePlanner gcodeLayer.writeGCode to output G code. The paths already generated in GCodePlanner.paths : vector<GCodePath>. Loop through each path to generate actual GCode. **See GCodePlanner::writeGCode!!! (src/gcodeExport.cpp#0608)**
 
 End of writeGocde.
 
