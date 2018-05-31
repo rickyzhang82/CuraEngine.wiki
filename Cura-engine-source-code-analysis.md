@@ -298,7 +298,15 @@ Starting from line 0434:
 ### Key data structure
 1. gcode is an object of the class GCodeExport. It is a private member in fffProcessor
 1. Several xxxConfig are objects of the class GCodePathConfig. They are private members in fffProcessor
-1. In each layer loop in fffProcessor.writeGCode, create an object gcodeLayer of class GCodePlanner within each layer loop. See its constructor -- `GCodePlanner::GCodePlanner(GCodeExport& gcode, int travelSpeed, int retractionMinimalDistance)`
+1. In each layer loop in fffProcessor.writeGCode, create an object gcodeLayer of class GCodePlanner within each layer loop. See its constructor -- `GCodePlanner::GCodePlanner(GCodeExport& gcode, int travelSpeed, int retractionMinimalDistance)`. Search GCodePlanner insider the method. There are several places to construct GCodePlanner in the stack.
+
+One of places:
+
+src/fffProcessor.h#0468
+
+```C++
+0468             GCodePlanner gcodeLayer(gcode, config.moveSpeed, config.retractionMinimalDistance);
+```
 
 ### Algorithm of fffProcesor::writeGCode
 Loop through each layer:
