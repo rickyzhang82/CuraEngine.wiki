@@ -1,4 +1,4 @@
-The code analysis is done on [Cura engine the last commit on the legacy branch](https://github.com/rickyzhang82/CuraEngine/commit/4621d77a17403b009c4362dc97a5da596e90d3e7). I used lxr cross referencer at home. The URL has been removed. It only shows source code file path and also line number.
+The code analysis is done on [Cura engine the last commit on the legacy branch](https://github.com/rickyzhang82/CuraEngine/commit/4621d77a17403b009c4362dc97a5da596e90d3e7). I used lxr cross referencer at home. The URLs of quoted source code have been removed. It only shows source code relative file path and also its line number in the commit 4621d77a17403b009c4.
 
 Table of Contents
 =================
