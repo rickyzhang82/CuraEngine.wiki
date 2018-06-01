@@ -87,7 +87,7 @@ Note: the whole pipeline passed this data structure!
 - boundaryBox: AABB => TODO
 - outline: Polygons => a vector closed polygon array of the part. The first polygon is outermost one, while the rest is inner one.
 - combBoundery: TODO
-- insets: vector<Polygons>
+- insets: vector<Polygons> => for each part, there are only one outer perimeter but there might be zero or one or more than one inner perimeters depending the structure. Thus, it use a vector of Polygons (note that this is NOT Polygon)
 - skinOutline: TODO
 - sparseOuline: TODO
 
@@ -150,6 +150,27 @@ Note: the whole pipeline passed this data structure!
 0117     bool spiralize;
 ...
 ```
+
+## Optimizer Class
+
+### pathOrderOptimizer
+- startPoint: Point =>
+- Polygons: vector<PolygonRef>  => input to store PolygonRef into vector
+- polyStart: vector<int> => the starting point of the point index of each polygon by optimized order of Polygons. Eg, polyStart[0] =3, refer to the starting point at the 3rd point in the  polygon - pathOrderOptimizer.Polygons[polyOrder[0]]. Note that it is not the original order.
+- polyOrder: vector<int> => store the index number of sorted polygons result. Eg polyOrder[0] = 3, the optimized order of index 0 is pathOrderOptimizer.Polygons[3].
+
+See src/pathOrderOptimizer.h#0010
+
+```C++
+0012 public:
+0013     Point startPoint;
+0014     vector<PolygonRef> polygons;
+0015     vector<int> polyStart;
+0016     vector<int> polyOrder;
+```
+
+### polygonOptimizer
+
 
 # Entry point of Cura Engine
 src/main.cpp
