@@ -1,5 +1,6 @@
 The code analysis is done on [Cura engine the last commit on the legacy branch](https://github.com/rickyzhang82/CuraEngine/commit/4621d77a17403b009c4362dc97a5da596e90d3e7). I used lxr cross referencer at home. The URLs of quoted source code have been removed. It only shows source code relative file path and also its line number in the commit 4621d77a17403b009c4.
 
+
 Table of Contents
 =================
 
@@ -46,6 +47,8 @@ Table of Contents
          * [Algorithm of fffProcesor::writeGCode](#algorithm-of-fffprocesorwritegcode)
          * [fffPorcesor::addSupportToGCode](#fffporcesoraddsupporttogcode)
          * [fffProcessor::addVolumeLayerToGCode](#fffprocessoraddvolumelayertogcode)
+            * [Algorithm of Part Order Optimization](#algorithm-of-part-order-optimization)
+            * [Toolpath Generation Algorithm](#toolpath-generation-algorithm)
          * [fffProcessor::addInfillToGcode (called by addVolumeLayerToGCode)](#fffprocessoraddinfilltogcode-called-by-addvolumelayertogcode)
             * [GCodePlanner::addPolygonsByOptimizer](#gcodeplanneraddpolygonsbyoptimizer)
             * [GCodePlanner::addPolygon](#gcodeplanneraddpolygon)
@@ -61,6 +64,7 @@ Table of Contents
             * [Summary:](#summary)
             * [Algorithm:](#algorithm)
          * [[TODO] GCodePlanner::moveInsideCombBoundary](#todo-gcodeplannermoveinsidecombboundary)
+         * [[TODO] PathOrderOptimizer::optimize](#todo-pathorderoptimizeroptimize)
 
 # Key Data Structure and Class of Cura Engine
 For key data structure, please refer to src/sliceDataStorage.h. Below is UML class diagram:
@@ -371,9 +375,37 @@ src/fffProcessor.h#0711
 **TOOD: read this later.**
 
 ### fffProcessor::addVolumeLayerToGCode
+
+Start at
+
+src/fffProcessor.h#0526
+
 Ignore simple setting
 
-src/fffProcessor.h#0590
+#### Algorithm of Part Order Optimization
+http://192.168.2.213/lxr/source/curaengine/src/fffProcessor.h#0590
+First, sort parts order with PathOrderOptimizer. But the starting point doesn’t make any sense.
+
+**TODO** Boy, we are going to improve this here!!!
+
+
+See comment code:
+```C++
+// TODO: need to figure it out how gcode.getStartPositionXY get udated.
+0590         PathOrderOptimizer partOrderOptimizer(gcode.getStartPositionXY());
+0591         for(unsigned int partNr=0; partNr<layer->parts.size(); partNr++)
+0592         {
+// insets[0] refer to the outer perimeter
+// inset[0][0] refer to the first closed polygon of the outer perimeter
+// Sort the polygon -- inset[0][0] of all parts
+0593             partOrderOptimizer.addPolygon(layer->parts[partNr].insets[0][0]);
+0594         }
+0595         partOrderOptimizer.optimize();
+```
+For details see PathOrderOptimizer::optimize.
+
+#### Toolpath Generation Algorithm
+
 
 First, sort parts order with PathOrderOptimizer. The starting point doesn’t make any sense. **TODO** Boy, we are going to improve this here!!!
 
@@ -741,3 +773,6 @@ End of loop through GCodePlanner::paths
 
 ### [TODO] GCodePlanner::moveInsideCombBoundary
 src/gcodeExport.cpp#0512
+
+### [TODO] PathOrderOptimizer::optimize
+src/pathOrderOptimizer.cpp#0013
