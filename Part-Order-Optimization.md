@@ -1,6 +1,10 @@
 # Generate data file from modified Cura
 1. Build Cura from [my branch](https://github.com/rickyzhang82/CuraEngine/tree/dev-optimize-parts-path-planning). See developer guide in [wiki](https://github.com/rickyzhang82/CuraEngine/wiki/Cura-engine-developer's-guide)
 1. Load and slice any STL model into Cura.
+1. Get the output from /tmp folder:
+   - /tmp/parts_by_layers.txt, /tmp/parts_order.txt, /tmp/parts_points_pairs.txt
+1. run part viewer from matplotlib: Ricky@imac:~/repo/github/CuraEngine/utils$ ./run_parts_viewer.sh
+
 
 # Data file format
 I output three text files related to part order optimization. Here are their data format.
